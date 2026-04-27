@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light only;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #e8e1d4;
+  color: #2a2823;
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #b8924a;
+  color: #2a2823;
+}
+
+@layer components {
+  .container-mono {
+    @apply mx-auto w-full max-w-[1280px] px-6 md:px-10;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[11px] uppercase text-gold tracking-widest;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gold/40;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center bg-gold px-7 py-4 font-sans text-xs uppercase tracking-widest text-charcoal transition-colors duration-300 hover:bg-goldDeep focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-limestone rounded-sm;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center border border-gold px-7 py-4 font-sans text-xs uppercase tracking-widest text-charcoal transition-colors duration-300 hover:bg-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-limestone rounded-sm;
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--tw-grain, none);
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .display-tight {
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Typewriter cursor blink — calm 1s rhythm, hard step-end transitions
+   so the cursor reads like a real terminal, not a fading shimmer. */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: cursor-blink 1s infinite step-end;
+}
